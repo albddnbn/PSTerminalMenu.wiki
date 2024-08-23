@@ -54,11 +54,52 @@ A number of functions that have been included in the PSTerminalMenu since it's c
 
 ## Get-AssetInformation
 
+Retrieves basic information from computers include:
+* Computer make/model
+* BIOS Version/Release Date
+* Asset Tag value (collected through Dell CCTK or using win32_bios CIM class)
+* Serial number
+* Any available monitor info (models, serial numbers)
+
+**Examples**:
+1. Check asset tag assigned to computer through BIOS (verify it matches inventory records)
+2. Check whether monitors are registered as connected to computers (also verify connected monitor info for inventory records)
+
 ## Get-ComputerDetails
+
+Collects basic information from remote computers including:
+1. Computer make/model
+2. Windows Build
+3. BIOS Version/Release Date
+4. Total RAM available
+5. System Uptime
+6. Last Boot time
+7. Current/active user logged in (via get-process explorer.exe -includeusername)
+
+**Examples**:
+1. Checking for occupied computers
+2. Verifying scheduled reboots are working correctly on machines (**check system uptime / last boot time**)
+3. **Generate CSV/XLSX report** containing Windows Build information to ensure computers are up to organization standard/requirements
 
 ## Get-ConnectedPrinters
 
+Outputs csv/xlsx or gridview containing users logged in to target computers as well as a listing of their **connected printers**.
+
+**Examples**:
+1. Verify end-user(s) connection (or lack of connection) to a printer
+2. Verify groups of computers are automatically 'mapping' printers correctly based on physical or logical network location
+
 ## Get-CurrentUser
+
+**This function may seem the same as Get-ComputerDetails...** but it does have a useful twist.
+
+Get-CurrentUser will show the current user logged in to the system(s), as well as whether the **Microsoft Teams** and **Zoom** (videoconferencing) applications are currently being used on the system.
+
+**Examples**:
+1. Check for occupied computers
+2. Check Teams / Zoom process status - **this can be important when updating the Teams or Zoom applications on the fly in response to issues/complaints from end-user**. Some of the update scripts contained in PSTerminalMenu and elsewhere will force-close these applications before updating.
+
+**Closing a running process could interrupt a meeting for the end-user.**
 
 ## Get-InstalledDotNetVersions
 
