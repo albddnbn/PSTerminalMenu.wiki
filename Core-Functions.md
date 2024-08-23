@@ -14,7 +14,11 @@ Converts given PNG image to .ico / icon file.
 
 Collect specified file from group of remote computers, copy to folder on local system.
 
-**This function is particularly useful if you need to collect log files**, for example PrinterLogic client logs for a room of computers having trouble connecting to the cloud instance.
+**This function is particularly useful if you need to collect log files**.
+
+**Examples**:
+1. Collect PrinterLogic logs from clients for room of computers having trouble connecting to the PrinterLogic cloud instance.
+2. Collect logs output on clients from flashing BIOS through BIOS update executable.
 
 ## Send-Files
 
