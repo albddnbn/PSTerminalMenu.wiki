@@ -8,7 +8,7 @@ This function is specific to PrinterLogic (a cloud-based print management soluti
 
 This functions creates a Powershell script that connects a user to a specified printer, either on a print server or in an organization's PrinterLogic cloud instance.
 
-It compiles the Powershell script into an executable that can be provided to the user for current and future use.
+It compiles the Powershell script into an executable that can be provided to an end-user for current and future use.
 
 # Get-ConnectedPrinters
 
