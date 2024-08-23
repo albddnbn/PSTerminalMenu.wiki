@@ -103,13 +103,48 @@ Get-CurrentUser will show the current user logged in to the system(s), as well a
 
 ## Get-InstalledDotNetVersions
 
+Takes inventory of any Microsoft .NET installations on target system(s) using method found here:
+
+[https://stackoverflow.com/questions/3487265/powershell-script-to-return-versions-of-net-framework-on-a-machine](https://stackoverflow.com/questions/3487265/powershell-script-to-return-versions-of-net-framework-on-a-machine)
+
+**Examples**:
+1. Verify existence (or nonexistence) of .NET Framework on computers requiring it as a dependency for software installation.
+
 ## Get-InventoryDetails
 
 ## Ping-TestReport
 
+Pings target system(s) the **specified number of times** and generates a report with results including:
+* Pings sent compared to responses received
+* Percentage of packet loss for each target machine
+
+**Examples**:
+1. Pinpoint areas in the network that are non-responsive or experiencing network latency issues.
+2. Ping tests can also help identify **issues with Power/sleep settings**, configured through the Operating System or BIOS settings.
+
+_I had a situation at work where I was convinced it was a networking issue based on ping tests, until I realized that computers NIC cards were not allowing them to 'wake up' from sleep successfully when pinged._
+
 ## Scan-ForApporFilePath
 
+Scans target system(s) for **existence of a file or application** and outputs CSV/XLSX report showing whether the item is present or not present on computers.
+
+**Examples**:
+1. Quick software inventories to verify existence of single application.
+2. Verify existence of log, configuration, executable, or shortcut files on target system(s).
+
 ## Scan-SoftwareInventory
+
+Generate CSV/XLSX Software Inventory of target system(s).
+
+A single CSV is created for **each target system**.
+
+A single XLSX is created overall, with a **worksheet containing the software inventory of each target system**.
+
+### Targeted Software Inventory
+
+Get-SoftwareInventory also allows the option for a **Targeted Application Search**. You can provide a comma-separated list of strings when prompted for the ApplicationName parameter.
+
+The function will separate the input by commas, then loop through the provided strings searching for any matching application DisplayNames on each target system.
 
 ## Test-ConnectivityQuick
 
