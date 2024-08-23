@@ -1,4 +1,4 @@
-# PSTerminalMenu Wiki
+![PSTerminalMenu Banner](https://github.com/albddnbn/PSTerminalMenu/blob/d828d0994dcbace681fcb20b8dc10e6a6f8e8bad/docs/img/PSTerminalMenu_banner.png)
 
 Welcome to the PSTerminalMenu Wiki! This wiki serves as the comprehensive guide for understanding, using, and contributing to the PSTerminalMenu project. Whether you're a new user or an experienced developer, you'll find all the information you need to get the most out of this tool.
 
