@@ -148,6 +148,10 @@ The function will separate the input by commas, then loop through the provided s
 
 ## Test-ConnectivityQuick
 
+Quickly test connectivity to group of target computer(s).
+
+Outputs to terminal and GridView - no CSV/XLSX report for this one..
+
 # Installations
 
 A number of functions in PSTerminalMenu perform application installations, updates, or removals.
@@ -190,7 +194,11 @@ It compiles the Powershell script into an executable that can be provided to an 
 
 ## Get-ConnectedPrinters
 
-Generates a CSV/XLSX report (or outputs to Gridview) of any users logged into a computer along with which printers they have access to.
+Outputs csv/xlsx or gridview containing users logged in to target computers as well as a listing of their **connected printers**.
+
+**Examples**:
+1. Verify end-user(s) connection (or lack of connection) to a printer
+2. Verify groups of computers are automatically 'mapping' printers correctly based on physical or logical network location
 
 # Windows Users
 
@@ -203,11 +211,6 @@ A number of functions in PSTerminalMenu deal with maintenance, troubleshooting, 
 Occasionally, end-users will receive a message from Firefox stating that their profile 'cannot be loaded'. This function implements a common resolution having to do with removing the profiles.ini file, which is described in detail here: [https://support.mozilla.org/en-US/kb/how-run-firefox-when-profile-missing-inaccessible](https://support.mozilla.org/en-US/kb/how-run-firefox-when-profile-missing-inaccessible).
 
 ## Count-TempProfiles
-
-## Get-CurrentUser
-
-Generates CSV/XLSX report or outputs to GridView.
-Current user logged in to system as well as whether they have the Zoom or Microsoft Teams applications running on their system.
 
 ## New-DriveMappingExe
 
