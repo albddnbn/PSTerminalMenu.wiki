@@ -18,7 +18,8 @@ Converts given PNG image to .ico / icon file.
 
 Collect specified file from group of remote computers, copy to folder on local system.
 
-**This function is particularly useful if you need to collect log files**.
+> [!TIP]
+> Useful for collecting log files from groups of machines.
 
 **Examples**:
 1. Collect PrinterLogic logs from clients for room of computers having trouble connecting to the PrinterLogic cloud instance.
@@ -28,7 +29,8 @@ Collect specified file from group of remote computers, copy to folder on local s
 
 Sends specified file/folder to specified location on remote system(s).
 
-Useful for sending shortcuts, application executables, or other files to groups of computers efficiently.
+> [!TIP]
+> Useful for sending shortcuts, application executables, or other files to groups of computers efficiently.
 
 ***  
 
@@ -110,7 +112,8 @@ Get-CurrentUser will show the current user logged in to the system(s), as well a
 1. Check for occupied computers
 2. Check Teams / Zoom process status - **this can be important when updating the Teams or Zoom applications on the fly in response to issues/complaints from end-user**. Some of the update scripts contained in PSTerminalMenu and elsewhere will force-close these applications before updating.
 
-**Closing a running process could interrupt a meeting for the end-user.**
+> [!TIP]
+> Closing a running process could interrupt a meeting for the end-user.
 
 ## Get-InstalledDotNetVersions
 
@@ -129,7 +132,8 @@ Items collected include:
 1. Computer/BIOS Asset Tag
 2. Splits hostname at '-' and extracts the first element.
 
-Depending on hostname 'scheme' of organization - might output relevant details like location.
+> [!NOTE]
+> Depending on hostname 'scheme' of organization - might output relevant details like location.
 
 3. Computer manufacturer/model
 4. Computer serial number
@@ -163,7 +167,8 @@ Extracts relevant details about each matching application:
 
 ### Targeted Software Inventory
 
-Get-SoftwareInventory also allows the option for a **Targeted Application Search**. You can provide a comma-separated list of strings when prompted for the ApplicationName parameter.
+> [!TIP]
+> Get-SoftwareInventory also allows the option for a **Targeted Application Search**. You can provide a comma-separated list of strings when prompted for the ApplicationName parameter.
 
 The function will separate the input by commas, then loop through the provided strings searching for any matching application DisplayNames on each target system.
 
@@ -211,11 +216,11 @@ Depends on **deploy/irregular/SMARTNotebook** PSADT deployment folder in PSTermi
 
 _Requires the Veyon PSADT deployment folder, stored in the **deploy/irregular** directory by default._
 
-Allows user to specify **Veyon master computer**, remaining machines are Veyon clients.
+Allows user to specify **Veyon master computer**, remaining machines are Veyon clients - Veyon software installed on all machines.
 
-### Special Note: Adding Veyon clients to Master
-
-At the moment, I haven't been able to figure out a workaround for this - the script to **create Veyon Location** and **add Veyon clients to be viewable/controllable by Veyon Master over the network** has to be run while directly logged into the Veyon Master.
+> [!NOTE]  
+> **Adding Veyon clients to Master**:  
+> At the moment, I haven't been able to figure out a workaround for this - the script to **create Veyon Location** and **add Veyon clients to be viewable/controllable by Veyon Master over the network** has to be run while directly logged into the Veyon Master.
 
 Install-VeyonRoom will output a script that can be run while logged in directly or via **RDP**. This script can be run on any computer that has a Veyon Master/Instructor installation to create the Location and add clients.
 
@@ -249,7 +254,8 @@ _I had a situation at work where I was convinced it was a networking issue based
 
 Stop and optionally disable active Wi-Fi adapters on target system(s).
 
-**Active/connected Wi-Fi adapters** can cause issues for computers that are also hard-wired to the network.
+> [!TIP]
+> **Active/connected Wi-Fi adapters** can cause issues for computers that are also hard-wired to the network.
 
 ## Test-ConnectivityQuick
 
@@ -259,7 +265,8 @@ Outputs to terminal and GridView - no CSV/XLSX report for this one..
 
 Used to quickly test whether groups of remote computers are responsive on the network.
 
-_If I had a dollar for every boot-related error I've been able to pinpoint using this simple ping test over the course of ~2 years, I would be able to purchase something for myself worth several hundred dollars._
+> [!NOTE]
+> _If I had a dollar for every boot-related error I've been able to pinpoint using this simple ping test over the course of ~2 years, I would be able to purchase something for myself worth several hundred dollars._
 
 ## List-Connections (testing)
 
@@ -299,13 +306,13 @@ A number of functions in PSTerminalMenu deal with maintenance, troubleshooting, 
 
 Cycles through target system(s) C:\Users directory searching for 'temporary' user folders, **which are a sign that the user's profile/files did not load correctly**. The function removes any corresponding profile for affected users in the Windows registry, and renames or deletes folders as necessary.
 
-The **$env:USERDOMAIN** variable is used to search for temporary folders - so this may have to be adjusted depended on your organization's temporary folder naming scheme.
+> [!IMPORTANT]
+> The **$env:USERDOMAIN** variable is used to search for temporary folders - so this may have to be adjusted depended on your organization's temporary folder naming scheme.
 
 This function can be instructed to skip over computers that are in active use.
 
 **Examples**:
-
-Target large groups of computers to pre-emptively deal with profile/home directory issues before they're realized by the end-user.
+* Target large groups of computers to pre-emptively deal with profile/home directory issues before they're realized by the end-user.
 
 ## Clear-FirefoxProfile
 
@@ -316,8 +323,7 @@ Occasionally, end-users will receive a message from Firefox stating that their p
 Counts temporary user folders on target system(s) and outputs report containing each affected computer and user, complete with how many temporary folders the user has on that particular system.
 
 **Examples**:
-
-Get an idea of specific end-users who are having ongoing issues with their profiles and home directories loading correctly on machines upon login.
+* Get an idea of specific end-users who are having ongoing issues with their profiles and home directories loading correctly on machines upon login.
 
 ## New-DriveMappingExe
 
