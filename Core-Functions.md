@@ -204,6 +204,8 @@ Example of standard structure (Zoom deployment): [https://silentinstallhq.com/zo
 
 ## Install-VeyonRoom
 
+
+
 ## Remove-TeamsClassic
 
 ***  
