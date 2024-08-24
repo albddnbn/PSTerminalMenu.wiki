@@ -6,9 +6,13 @@ Several PSTerminalmenu functions perform various file operations and conversions
 
 Converts given image file to .bmp / bitmap.
 
+Uses the **Get-Image** and **Convert-ImgtoBitmap** functions from: [https://github.com/dwj7738/PowershellModules/blob/master/PSImageTools/](https://github.com/dwj7738/PowershellModules/blob/master/PSImageTools/)
+
 ## Convert-PNGtoICO
 
 Converts given PNG image to .ico / icon file.
+
+**Sourced from**: [https://www.powershellgallery.com/packages/RoughDraft/0.1/Content/ConvertTo-Icon.ps1](https://www.powershellgallery.com/packages/RoughDraft/0.1/Content/ConvertTo-Icon.ps1) and 'wrapped' for PSTerminalMenu.
 
 ## Copy-RemoteFiles
 
@@ -25,6 +29,10 @@ Collect specified file from group of remote computers, copy to folder on local s
 Sends specified file/folder to specified location on remote system(s).
 
 **This function can be useful if you've just created a desktop shortcut for end-users and need to send it to a large number of computers at once**.
+
+
+***  
+
 
 # Helpdesk Canned Responses
 
@@ -47,6 +55,8 @@ A menu is presented to the user of all files contained in the **snippets** direc
 ## New-CannedResponse
 
 Creates a new canned response file, added to the **canned_responses** directory. Allows the user to add in variables of their choice, for example: the end-user's first or last name.
+
+***  
 
 # Info-Gathering Functions
 
@@ -112,17 +122,17 @@ Takes inventory of any Microsoft .NET installations on target system(s) using me
 
 ## Get-InventoryDetails
 
-## Ping-TestReport
+Creates report from inventory/asset related details of target system(s). Mostly tested with Dell systems.
 
-Pings target system(s) the **specified number of times** and generates a report with results including:
-* Pings sent compared to responses received
-* Percentage of packet loss for each target machine
+Items collected include:
+1. Computer/BIOS Asset Tag
+2. Splits hostname at '-' and extracts the first element.
 
-**Examples**:
-1. Pinpoint areas in the network that are non-responsive or experiencing network latency issues.
-2. Ping tests can also help identify **issues with Power/sleep settings**, configured through the Operating System or BIOS settings.
+Depending on hostname 'scheme' of organization - might output relevant details like location.
 
-_I had a situation at work where I was convinced it was a networking issue based on ping tests, until I realized that computers NIC cards were not allowing them to 'wake up' from sleep successfully when pinged._
+3. Computer manufacturer/model
+4. Computer serial number
+5. Connected monitor info - models and serial numbers - **extracted monitor serial numbers can be a bit hit or miss**.
 
 ## Scan-ForApporFilePath
 
@@ -140,6 +150,16 @@ A single CSV is created for **each target system**.
 
 A single XLSX is created overall, with a **worksheet containing the software inventory of each target system**.
 
+Extracts relevant details about each matching application:
+1. Windows registry key path
+2. Display Name
+3. Uninstall String
+4. Version
+5. Publisher
+6. Install Location
+7. Product code (if exists)
+8. Install date
+
 ### Targeted Software Inventory
 
 Get-SoftwareInventory also allows the option for a **Targeted Application Search**. You can provide a comma-separated list of strings when prompted for the ApplicationName parameter.
@@ -151,6 +171,8 @@ The function will separate the input by commas, then loop through the provided s
 Quickly test connectivity to group of target computer(s).
 
 Outputs to terminal and GridView - no CSV/XLSX report for this one..
+
+***  
 
 # Installations
 
@@ -166,17 +188,31 @@ A number of functions in PSTerminalMenu perform application installations, updat
 
 ## Remove-TeamsClassic
 
+***  
+
 # Network
 
 Several functions in PSTerminal menu perform network-related tests.
 
 ## Ping-TestReport
 
+Pings target system(s) the **specified number of times** and generates a report with results including:
+* Pings sent compared to responses received
+* Percentage of packet loss for each target machine
+
+**Examples**:
+1. Pinpoint areas in the network that are non-responsive or experiencing network latency issues.
+2. Ping tests can also help identify **issues with Power/sleep settings**, configured through the Operating System or BIOS settings.
+
+_I had a situation at work where I was convinced it was a networking issue based on ping tests, until I realized that computers NIC cards were not allowing them to 'wake up' from sleep successfully when pinged._
+
 ## Test-ConnectivityQuick
 
 ## List-Connections (testing)
 
 This function is currently in the testing phase - the idea behind it is to provide a mechanism that will catch outgoing TCP/UDP traffic to provide helpful information. For example, situations where an application is attempting to reach a licensing server, but port is not provided in documentation.
+
+***  
 
 # Printers
 
@@ -199,6 +235,8 @@ Outputs csv/xlsx or gridview containing users logged in to target computers as w
 **Examples**:
 1. Verify end-user(s) connection (or lack of connection) to a printer
 2. Verify groups of computers are automatically 'mapping' printers correctly based on physical or logical network location
+
+***  
 
 # Windows Users
 
@@ -233,3 +271,5 @@ Get an idea of specific end-users who are having ongoing issues with their profi
 Creates Powershell script that **persistently** maps the specified network location / drive letter and uses the **PS2EXE** module to compile the script into an executable that can be provided to an end-user for current and future user.
 
 ## Set-ChromeClearDataOnExit
+
+Sets policy on target system(s) to force Google Chrome to delete browsing data and history after each use.
