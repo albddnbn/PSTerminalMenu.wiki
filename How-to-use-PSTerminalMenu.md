@@ -15,4 +15,5 @@ If the selected function has any parameters, the user will be prompted to enter 
 
 # Configuration through SupportFiles/config.json
 
-**Categories** and **functions** displayed by PSTerminalMenu can be easily modified through the *SupportFiles/config.json* configuration file.
+> [!IMPORTANT]
+> **Categories** and **functions** displayed by PSTerminalMenu can be easily modified through the *SupportFiles/config.json* configuration file.
