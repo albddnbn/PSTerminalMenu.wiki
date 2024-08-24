@@ -12,6 +12,8 @@ Compiles executables from dynamically generated PS1 scripts.
 
 Generates XLSX reports for report-generating functions.
 
+4. **PSADT**: [https://psappdeploytoolkit.com/](https://psappdeploytoolkit.com/)
+
 ## Binaries Used
 
 1. **IntuneWinAppUtil.exe**: [https://github.com/microsoft/Microsoft-Win32-Content-Prep-Tool](https://github.com/microsoft/Microsoft-Win32-Content-Prep-Tool)
