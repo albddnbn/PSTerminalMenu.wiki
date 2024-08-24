@@ -36,7 +36,7 @@ Sends specified file/folder to specified location on remote system(s).
 
 # Helpdesk Canned Responses
 
-PSTerminalMenu offers a mechanism for creating "canned responses" that adhere to an organization's guidelines and standard operating procedures, that can be used in a support ticketing system for responses to end-users.
+PSTerminalMenu offers a mechanism for creating "canned responses" that adhere to an organization's guidelines and standard operating procedures, that can be used in a support ticketing system for **quick, efficient, personalized responses** to end-users.
 
 ## Copy-CannedResponse
 
@@ -61,6 +61,8 @@ Creates a new canned response file, added to the **canned_responses** directory.
 # Info-Gathering Functions
 
 A number of functions that have been included in the PSTerminalMenu since it's creation are **information gathering** or **report-generating** functions, which target groups of remote computers and generate CSV/XLSX reports containing details including applications installed, users logged in, bios version/pc details, and more.
+
+All functions **will** create CSV files, and **will attempt** to create XLSX files using the **ImportExcel** Powershell module.
 
 ## Get-AssetInformation
 
@@ -172,6 +174,8 @@ Quickly test connectivity to group of target computer(s).
 
 Outputs to terminal and GridView - no CSV/XLSX report for this one..
 
+Used to quickly test whether groups of remote computers are responsive on the network.
+
 ***  
 
 # Installations
@@ -179,6 +183,24 @@ Outputs to terminal and GridView - no CSV/XLSX report for this one..
 A number of functions in PSTerminalMenu perform application installations, updates, or removals.
 
 ## Install-Application
+
+Uses the **deploy/applications** directory of PSTerminalMenu to display an menu of available applications to the menu user.
+
+The user is able to select **multiple applications** and specify target computer(s).
+
+PSTerminalMenu copies the corresponding application(s) folders to target computer(s) C:\temp directories and runs installations using the command:
+
+```powershell
+Powershell.exe -ExecutionPolicy Bypass ./Deploy-[application name].ps1 -DeploymentType 'Install' -Deploymode 'silent'
+```
+
+**By default**, the script is build to handle Powershell App Deployment Toolkit deployment folders that follow the standard structure.
+
+Example of standard structure (Zoom deployment): [https://silentinstallhq.com/zoom-desktop-client-install-and-uninstall-powershell/](https://silentinstallhq.com/zoom-desktop-client-install-and-uninstall-powershell/)
+
+checks the deploy/applications directory for any folders (should be only PSADT folders in this directory) and presents the folder names as a menu to the terminal user. 
+After choosing target computers, the user can select as many applications as they’d like, and press ENTER to have the PSADT silent installations run consecutively on the target machines. 
+The function also gives you the option to skip over computers that are occupied, since many PSADT silent installations will force close any processes that are related to the application being installed. 
 
 ## Install-NewTeams
 
