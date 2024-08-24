@@ -28,8 +28,7 @@ Collect specified file from group of remote computers, copy to folder on local s
 
 Sends specified file/folder to specified location on remote system(s).
 
-**This function can be useful if you've just created a desktop shortcut for end-users and need to send it to a large number of computers at once**.
-
+Useful for sending shortcuts, application executables, or other files to groups of computers efficiently.
 
 ***  
 
@@ -200,19 +199,39 @@ Example of standard structure (Zoom deployment): [https://silentinstallhq.com/zo
 
 ## Install-NewTeams
 
+Uses function similar to: [https://www.itsbalto.com/en/posts/install-new-microsoft-teams-with-powershell/](https://www.itsbalto.com/en/posts/install-new-microsoft-teams-with-powershell/) to remove Microsoft Teams Classic and install/provision the New Microsoft Teams client software.
+
+Manually removes some Microsoft Teams Classic info from Windows Registry.
+
 ## Install-SMARTNotebookSoftware
+
+Depends on **deploy/irregular/SMARTNotebook** PSADT deployment folder in PSTerminalMenu to install SMART Learning Suite with or without SMART board drivers depending on argument values.
 
 ## Install-VeyonRoom
 
+_Requires the Veyon PSADT deployment folder, stored in the **deploy/irregular** directory by default._
 
+Allows user to specify **Veyon master computer**, remaining machines are Veyon clients.
+
+### Special Note: Adding Veyon clients to Master
+
+At the moment, I haven't been able to figure out a workaround for this - the script to **create Veyon Location** and **add Veyon clients to be viewable/controllable by Veyon Master over the network** has to be run while directly logged into the Veyon Master.
+
+Install-VeyonRoom will output a script that can be run while logged in directly or via **RDP**. This script can be run on any computer that has a Veyon Master/Instructor installation to create the Location and add clients.
+
+_I believe this is a security feature/limitation of Veyon software, but I am interested in any workarounds that are found or available._
 
 ## Remove-TeamsClassic
+
+Removes the Microsoft Teams Classic application from target system(s) using: **localscripts\Purge-TeamsClassic.ps1**.
+
+**Purge-TeamsClassic.ps1** uses information from this article: [https://lazyadmin.nl/powershell/microsoft-teams-uninstall-reinstall-and-cleanup-guide-scripts/](https://lazyadmin.nl/powershell/microsoft-teams-uninstall-reinstall-and-cleanup-guide-scripts/) to remove both system-wide and user installations of the application.
 
 ***  
 
 # Network
 
-Several functions in PSTerminal menu perform network-related tests.
+Several functions in PSTerminal menu perform network-related tests or functions. Note that network responsiveness can sometimes be a network issue, or an issue with something else like Power and Sleep settings in the OS and BIOS.
 
 ## Ping-TestReport
 
@@ -226,7 +245,21 @@ Pings target system(s) the **specified number of times** and generates a report 
 
 _I had a situation at work where I was convinced it was a networking issue based on ping tests, until I realized that computers NIC cards were not allowing them to 'wake up' from sleep successfully when pinged._
 
+## Stop-WifiAdapters
+
+Stop and optionally disable active Wi-Fi adapters on target system(s).
+
+**Active/connected Wi-Fi adapters** can cause issues for computers that are also hard-wired to the network.
+
 ## Test-ConnectivityQuick
+
+Quickly test connectivity to group of target computer(s).
+
+Outputs to terminal and GridView - no CSV/XLSX report for this one..
+
+Used to quickly test whether groups of remote computers are responsive on the network.
+
+_If I had a dollar for every boot-related error I've been able to pinpoint using this simple ping test over the course of ~2 years, I would be able to purchase something for myself worth several hundred dollars._
 
 ## List-Connections (testing)
 
