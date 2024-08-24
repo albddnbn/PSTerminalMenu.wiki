@@ -198,10 +198,6 @@ Powershell.exe -ExecutionPolicy Bypass ./Deploy-[application name].ps1 -Deployme
 
 Example of standard structure (Zoom deployment): [https://silentinstallhq.com/zoom-desktop-client-install-and-uninstall-powershell/](https://silentinstallhq.com/zoom-desktop-client-install-and-uninstall-powershell/)
 
-checks the deploy/applications directory for any folders (should be only PSADT folders in this directory) and presents the folder names as a menu to the terminal user. 
-After choosing target computers, the user can select as many applications as they’d like, and press ENTER to have the PSADT silent installations run consecutively on the target machines. 
-The function also gives you the option to skip over computers that are occupied, since many PSADT silent installations will force close any processes that are related to the application being installed. 
-
 ## Install-NewTeams
 
 ## Install-SMARTNotebookSoftware
