@@ -206,12 +206,30 @@ A number of functions in PSTerminalMenu deal with maintenance, troubleshooting, 
 
 ## Clear-CorruptProfiles
 
+Cycles through target system(s) C:\Users directory searching for 'temporary' user folders, **which are a sign that the user's profile/files did not load correctly**. The function removes any corresponding profile for affected users in the Windows registry, and renames or deletes folders as necessary.
+
+The **$env:USERDOMAIN** variable is used to search for temporary folders - so this may have to be adjusted depended on your organization's temporary folder naming scheme.
+
+This function can be instructed to skip over computers that are in active use.
+
+**Examples**:
+
+Target large groups of computers to pre-emptively deal with profile/home directory issues before they're realized by the end-user.
+
 ## Clear-FirefoxProfile
 
 Occasionally, end-users will receive a message from Firefox stating that their profile 'cannot be loaded'. This function implements a common resolution having to do with removing the profiles.ini file, which is described in detail here: [https://support.mozilla.org/en-US/kb/how-run-firefox-when-profile-missing-inaccessible](https://support.mozilla.org/en-US/kb/how-run-firefox-when-profile-missing-inaccessible).
 
 ## Count-TempProfiles
 
+Counts temporary user folders on target system(s) and outputs report containing each affected computer and user, complete with how many temporary folders the user has on that particular system.
+
+**Examples**:
+
+Get an idea of specific end-users who are having ongoing issues with their profiles and home directories loading correctly on machines upon login.
+
 ## New-DriveMappingExe
+
+Creates Powershell script that **persistently** maps the specified network location / drive letter and uses the **PS2EXE** module to compile the script into an executable that can be provided to an end-user for current and future user.
 
 ## Set-ChromeClearDataOnExit
