@@ -254,6 +254,8 @@ _I had a situation at work where I was convinced it was a networking issue based
 
 Stop and optionally disable active Wi-Fi adapters on target system(s).
 
+Will only interact with Wi-Fi adapter if there is an active/registered Ethernet connection as well.
+
 > [!TIP]
 > **Active/connected Wi-Fi adapters** can cause issues for computers that are also hard-wired to the network.
 
