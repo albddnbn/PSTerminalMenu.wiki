@@ -234,6 +234,21 @@ Removes the Microsoft Teams Classic application from target system(s) using: **l
 
 ***  
 
+# Intune
+
+## Get-IntuneHardwareIDs
+
+A wrapper for [https://github.com/okieselbach/Intune/blob/master/Get-WindowsAutoPilotInfo.ps1](https://github.com/okieselbach/Intune/blob/master/Get-WindowsAutoPilotInfo.ps1) to collect HWIDs for importing devices to Intune.
+
+The point of the wrapper is to allow **usage of TargetComputer parameter**, which allows for submission of 'hostname substrings' to target groups of computers.
+
+
+## New-IntuneWin32App
+
+Uses **IntuneWinAppUtil.exe** from: [https://github.com/microsoft/Microsoft-Win32-Content-Prep-Tool/tree/master](https://github.com/microsoft/Microsoft-Win32-Content-Prep-Tool/tree/master) to generate an .intunewin package from a target folder and installation file.
+
+***  
+
 # Network
 
 Several functions in PSTerminal menu perform network-related tests or functions. Note that network responsiveness can sometimes be a network issue, or an issue with something else like Power and Sleep settings in the OS and BIOS.
