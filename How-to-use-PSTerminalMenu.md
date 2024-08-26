@@ -2,11 +2,11 @@
 
 At it's core, PSTerminalMenu is a series of **two menus**.
 
-### First Menu = **Category Selection**
+#### First Menu = **Category Selection**
 
 Each category contains any number of functions, **all functions are located in the functions directory** and dot-sourced at the beginning of menu.ps1 execution.
 
-### Second Menu = **Function Selection**
+#### Second Menu = **Function Selection**
 
 Functions from the selected category are displayed, the chosen function is executed.
 
@@ -18,7 +18,7 @@ If the selected function has any parameters, the user will be prompted to enter 
 > [!IMPORTANT]
 > **Categories** and **functions** displayed by PSTerminalMenu can be easily modified through the *SupportFiles/config.json* configuration file.
 
-## Adding a category:
+## Adding a category
 
 Example of adding a new category, named: **"Registry Edits"**
 
@@ -26,7 +26,7 @@ Example of adding a new category, named: **"Registry Edits"**
 
 Complete text added to categories object: ```"registry_edits": [],```
 
-## Adding a function:
+## Adding a function
 
 Example of adding a new function to the _Files_ category called: **Create-SampleFile**
 
