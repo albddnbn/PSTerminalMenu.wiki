@@ -65,6 +65,9 @@ A number of functions that have been included in the PSTerminalMenu since it's c
 
 All functions **will** create CSV files, and **will attempt** to create XLSX files using the **ImportExcel** Powershell module.
 
+> [!NOTE]
+> See the **Report Generation** section for more info on csv/xlsx creation: [https://github.com/albddnbn/PSTerminalMenu/wiki/Report-Generation](https://github.com/albddnbn/PSTerminalMenu/wiki/Report-Generation)
+
 ## Get-AssetInformation
 
 Retrieves basic information from computers include:
