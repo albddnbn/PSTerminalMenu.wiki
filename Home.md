@@ -27,8 +27,15 @@ PSTerminalMenu is a versatile PowerShell tool designed to streamline and simplif
 
 To get started with PSTerminalMenu, follow these steps:
 
-1. **Download the Repository**: Clone the repository or download the latest release.
-2. **Execute the Script**: Run the `menu.ps1` script with PowerShell.
-   ```powershell
-   ## Execute the PSTerminalMenu main script
-   Powershell.exe -ExecutionPolicy Bypass ./Menu.ps1
+1. **Download the Repository**: Clone the repository or download the latest release.  
+
+```powershell
+git clone https://github.com/albddnbn/PSTerminalMenu.git
+```
+
+2. **Execute the Script**: Run the `menu.ps1` script with PowerShell.  
+
+```powershell
+## Execute the PSTerminalMenu main script
+Powershell.exe -ExecutionPolicy Bypass ./Menu.ps1
+```
